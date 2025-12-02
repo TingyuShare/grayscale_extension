@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 250px;
+      text-align: center;
+      font-family: sans-serif;
+      padding-bottom: 10px;
+    }
+    h3, h4 {
+        margin-bottom: 10px;
+    }
+    p.description {
+        font-size: 12px;
+        color: #666;
+        margin-top: -5px;
+        margin-bottom: 10px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+    .switch.switch-locked {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+    }
+    input:checked + .slider { background-color: #2196F3; }
+    input:focus + .slider { box-shadow: 0 0 1px #2196F3; }
+    input:checked + .slider:before { transform: translateX(26px); }
+    .slider.round { border-radius: 34px; }
+    .slider.round:before { border-radius: 50%; }
+    hr {
+      margin: 15px 10px;
+      border: 0;
+      border-top: 1px solid #eee;
+    }
+    textarea {
+      width: 90%;
+      height: 60px;
+    }
+    .section {
+        margin-bottom: 15px;
+    }
+    .time-inputs {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin: 10px 0;
+    }
+    .time-inputs label {
+        font-size: 14px;
+    }
+    .time-inputs input {
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 5px;
+    }
+    .schedule-enable {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .schedule-enable label {
+        margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section">
+    <h3>Grayscale Toggle</h3>
+    <label class="switch">
+      <input type="checkbox" id="toggleSwitch">
+      <span class="slider round"></span>
+    </label>
+  </div>
+
+  <hr>
+
+  <div class="section">
+    <h4>Daily Schedule</h4>
+    <div class="schedule-enable">
+        <input type="checkbox" id="schedule-enabled-checkbox">
+        <label for="schedule-enabled-checkbox">Enable schedule</label>
+    </div>
+    <div class="time-inputs">
+        <div>
+            <label for="start-time-input">Start</label><br>
+            <input type="time" id="start-time-input">
+        </div>
+        <div>
+            <label for="end-time-input">End</label><br>
+            <input type="time" id="end-time-input">
+        </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="section">
+    <h4>Disabled Websites</h4>
+    <p class="description">Add one domain per line.</p>
+    <textarea id="disabled-domains-textarea"></textarea>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
