@@ -14,13 +14,9 @@
     "gecko": {
       "id": "grayscale-webpages@example.com",
       "data_collection_permissions": {
-        "permissions": [
-          {
-            "name": "all_urls",
-            "description": "This extension reads the URL of the current page to check if it is in the list of disabled domains. It does not store or transmit any other user data."
-          }
-        ],
-        "required": false
+        "permissions": ["all_urls"],
+        "required": ["all_urls"],
+        "description": "This extension reads the URL of the current page to check if it is in the list of disabled domains. It does not store or transmit any other user data."
       }
     }
   },
