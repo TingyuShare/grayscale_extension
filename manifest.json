@@ -13,25 +13,12 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "grayscale-webpages@4040940.xyz",
-      "strict_min_version": "79.0",
+      "strict_min_version": "142.0",
       "data_collection_permissions": {
-        "required": [
-          "storage",
-          "websiteContent",
-          "browsingActivity"
-        ],
-        "storage": {
-          "description": "Stores extension settings (such as the list of disabled domains and schedule preferences) locally on your device. No data is sent to external servers.",
-          "required": true
-        },
-        "websiteContent": {
-          "description": "Injects a CSS file to apply the grayscale effect to web pages.",
-          "required": true
-        },
-        "browsingActivity": {
-          "description": "Reads the URL of the current page to check if it is in the list of disabled domains.",
-          "required": true
-        }
+        "required": [ "browsingActivity", "websiteContent", "websiteActivity"],
+        "optional": [
+          "technicalAndInteraction"
+        ]
       }
     }
   },
