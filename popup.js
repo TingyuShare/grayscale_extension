@@ -29,9 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
       isEnabled: isScheduleEnabled ? true : toggleSwitch.checked
     };
 
-    chrome.storage.sync.set(settingsToSave, () => {
+    browser.storage.sync.set(settingsToSave, () => {
       // After saving, notify the background script to update everything
-      chrome.runtime.sendMessage({ action: 'settings-updated' });
+      browser.runtime.sendMessage({ action: 'settings-updated' });
     });
   }
 
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Initial Load ---
 
   // Load initial state for all settings from storage
-  chrome.storage.sync.get(allSettingsKeys, (data) => {
+  browser.storage.sync.get(allSettingsKeys, (data) => {
     scheduleEnabledCheckbox.checked = !!data.scheduleEnabled;
     startTimeInput.value = data.startTime || '22:00';
     endTimeInput.value = data.endTime || '07:00';
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
   toggleSwitch.addEventListener('click', (event) => {
     if (switchLabel.classList.contains('switch-locked')) {
       event.preventDefault();
-      chrome.runtime.sendMessage({ action: 'show-schedule-active-notification' });
+      browser.runtime.sendMessage({ action: 'show-schedule-active-notification' });
     }
   });
 

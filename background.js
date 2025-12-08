@@ -12,7 +12,7 @@ function applyGrayscaleLogic(tab) {
   const domain = url.hostname;
 
   const settingKeys = ['isEnabled', 'disabledDomains', 'scheduleEnabled', 'startTime', 'endTime'];
-  chrome.storage.sync.get(settingKeys, (settings) => {
+  browser.storage.sync.get(settingKeys, (settings) => {
     // 1. Domain is always the highest priority override
     const disabledDomains = settings.disabledDomains || [];
     if (disabledDomains.some(d => d && domain.includes(d))) {
@@ -59,20 +59,20 @@ function isWithinScheduledTime(settings) {
 }
 
 function updateAllTabs() {
-  chrome.tabs.query({}, (tabs) => {
+  browser.tabs.query({}, (tabs) => {
     tabs.forEach(applyGrayscaleLogic);
   });
 }
 
 function applyGrayscale(tabId) {
-  chrome.scripting.insertCSS({
+  browser.scripting.insertCSS({
     target: { tabId: tabId },
     files: ['content.css']
   }).catch(err => {});
 }
 
 function removeGrayscale(tabId) {
-  chrome.scripting.removeCSS({
+  browser.scripting.removeCSS({
     target: { tabId: tabId },
     files: ['content.css']
   }).catch(err => {});
@@ -80,7 +80,7 @@ function removeGrayscale(tabId) {
 
 // Helper function to show the "schedule active" notification
 function showScheduleActiveNotification() {
-  chrome.notifications.create({
+  browser.notifications.create({
     type: 'basic',
     iconUrl: 'icon_on.png',
     title: 'Schedule Active',
@@ -93,12 +93,12 @@ function showScheduleActiveNotification() {
 // Event Listeners
 // ==================================================================
 
-chrome.runtime.onInstalled.addListener(initializeSettings);
-chrome.runtime.onStartup.addListener(initializeSettings);
+browser.runtime.onInstalled.addListener(initializeSettings);
+browser.runtime.onStartup.addListener(initializeSettings);
 
 function initializeSettings() {
-    chrome.storage.sync.get(null, (settings) => {
-        chrome.storage.sync.set({
+    browser.storage.sync.get(null, (settings) => {
+        browser.storage.sync.set({
             isEnabled: settings.isEnabled !== false,
             disabledDomains: settings.disabledDomains || [],
             scheduleEnabled: settings.scheduleEnabled || false,
@@ -106,38 +106,38 @@ function initializeSettings() {
             endTime: settings.endTime || '07:00'
         });
     });
-    chrome.alarms.create('schedule-check', { periodInMinutes: 1 });
+    browser.alarms.create('schedule-check', { periodInMinutes: 1 });
     updateAllTabs();
 }
 
-chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === 'complete') {
     applyGrayscaleLogic(tab);
   }
 });
 
-chrome.alarms.onAlarm.addListener((alarm) => {
+browser.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === 'schedule-check') {
     updateAllTabs();
   }
 });
 
-chrome.commands.onCommand.addListener((command) => {
+browser.commands.onCommand.addListener((command) => {
   if (command === "toggle-grayscale") {
-    chrome.storage.sync.get('scheduleEnabled', (settings) => {
+    browser.storage.sync.get('scheduleEnabled', (settings) => {
       if (settings.scheduleEnabled) {
         showScheduleActiveNotification();
       } else {
         // Toggle the manual state
-        chrome.storage.sync.get('isEnabled', (data) => {
-            chrome.storage.sync.set({ isEnabled: !data.isEnabled }, updateAllTabs);
+        browser.storage.sync.get('isEnabled', (data) => {
+            browser.storage.sync.set({ isEnabled: !data.isEnabled }, updateAllTabs);
         });
       }
     });
   }
 });
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'settings-updated') {
     updateAllTabs();
   } else if (request.action === 'show-schedule-active-notification') {
