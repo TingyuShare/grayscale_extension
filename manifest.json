@@ -15,6 +15,11 @@
       "id": "grayscale-webpages@4040940.xyz",
       "strict_min_version": "79.0",
       "data_collection_permissions": {
+        "required": [
+          "storage",
+          "websiteContent",
+          "browsingActivity"
+        ],
         "storage": {
           "description": "Stores extension settings (such as the list of disabled domains and schedule preferences) locally on your device. No data is sent to external servers.",
           "required": true
